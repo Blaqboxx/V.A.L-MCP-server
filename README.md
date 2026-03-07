@@ -10,7 +10,28 @@ Minimal Python MCP server using the official `mcp` SDK.
 - MCP `prompt`: `summarize(topic, audience)`
 - YAML-based environment config (`config/development.yaml`, `config/production.yaml`)
 
-## API Endpoints
+## Current Implementation Status
+
+Implemented now:
+
+- `python main.py` entrypoint wrapper to `src/val_mcp_server/server.py`
+- MCP server with `stdio`/`sse` transport selection
+- Tool: `ping`
+- Tool: `add(a, b)`
+- Resource: `server://info`
+- Prompt: `summarize(topic, audience)`
+- Config loading and merge defaults
+
+Planned (documented below, not implemented yet):
+
+- REST API endpoints (`/health`, `/metrics`, `/agents`, etc.)
+- Agent registry internals
+- Sandbox and state-manager runtime services
+- Observability endpoints and tracing pipeline
+
+## Planned API Endpoints
+
+The endpoints below are target design and are not currently active in this repository.
 
 | Endpoint | Method | Description |
 | --- | --- | --- |
@@ -25,7 +46,7 @@ Minimal Python MCP server using the official `mcp` SDK.
 | `/state/{key}` | GET/POST/DELETE | State operations |
 | `/sandbox/execute` | POST | Execute in sandbox |
 
-## Component Details
+## Component Details (Planned Design)
 
 ### 1. Agent Registry
 
@@ -86,6 +107,8 @@ await server.state_manager.subscribe(
 ```
 
 ### Runtime Checks
+
+The curl checks below require the planned REST API layer and are not currently active.
 
 ```bash
 # Server health
